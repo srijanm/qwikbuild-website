@@ -79,9 +79,8 @@ export const FEATURES_CONTENT = {
   subtitle: "Qwikbuild helps you build software you can use in minutes. Not vibe coded slop that frustrates you with security concerns, hosting or API connections.",
 
   // Main video/image that shows by default
-  // Upload your main features video to: /public/videos/features-demo.mp4
   defaultMedia: {
-    src: "/videos/features-demo.mp4",
+    src: "https://6ouxja3e4v6l5tmt.public.blob.vercel-storage.com/features-demo.mp4",
     type: "video" as const,
     poster: "/images/features-poster.png", // Optional poster image
   },

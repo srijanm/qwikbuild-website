@@ -166,7 +166,7 @@ export default function Features() {
             <div ref={containerRef} className="absolute inset-0">
             {activeFeature === null || mediaItems.length === 0 ? (
               // Default video/placeholder
-              FEATURES_CONTENT.defaultMedia.type === "video" && FEATURES_CONTENT.defaultMedia.src.startsWith("/") ? (
+              FEATURES_CONTENT.defaultMedia.type === "video" ? (
                 <>
                   <video
                     ref={videoRef}

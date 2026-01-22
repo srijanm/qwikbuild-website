@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Section, SectionHeading } from "@/components/ui";
+import { motion } from "framer-motion";
+import { Section, GradientText, AnimatedHeading } from "@/components/ui";
 import PricingCard from "@/components/cards/PricingCard";
 
 type PlanType = "personal" | "business";
@@ -194,6 +195,19 @@ const businessPlans = [
   },
 ];
 
+const cardVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: i * 0.1,
+      duration: 0.5,
+      ease: "easeOut" as const,
+    },
+  }),
+};
+
 export default function Pricing() {
   const [planType, setPlanType] = useState<PlanType>("personal");
   const [billingCycle, setBillingCycle] = useState<BillingCycle>("monthly");
@@ -202,46 +216,87 @@ export default function Pricing() {
 
   return (
     <Section id="pricing">
-      <SectionHeading
-        title="Flat pricing for all your needs"
-        subtitle="From side projects to business applications, we've got you covered."
-      />
+      {/* Animated Section Heading */}
+      <AnimatedHeading className="text-center mb-12 md:mb-16">
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-text-primary tracking-tight font-display">
+          <GradientText>Flat pricing</GradientText> for all your needs
+        </h2>
+        <p className="mt-4 text-lg text-text-secondary max-w-2xl mx-auto">
+          From side projects to business applications, we&apos;ve got you covered.
+        </p>
+      </AnimatedHeading>
 
-      {/* Plan Type Toggle */}
-      <div className="flex justify-center mb-6">
-        <div className="inline-flex rounded-lg border border-border p-1 bg-surface/50">
+      {/* Plan Type Toggle - Glass styled */}
+      <motion.div
+        className="flex justify-center mb-6"
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.1 }}
+      >
+        <div
+          className="inline-flex rounded-full p-1.5 backdrop-blur-xl"
+          style={{
+            background: "rgba(255, 255, 255, 0.7)",
+            border: "1px solid rgba(255, 255, 255, 0.5)",
+            boxShadow: "0 4px 16px rgba(0, 0, 0, 0.06)",
+          }}
+        >
           <button
             onClick={() => setPlanType("personal")}
-            className={`px-6 py-2 rounded-md text-sm font-medium transition-all ${
+            className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
               planType === "personal"
-                ? "bg-white text-text-primary shadow-sm"
+                ? "text-white shadow-lg"
                 : "text-text-secondary hover:text-text-primary"
             }`}
+            style={
+              planType === "personal"
+                ? { background: "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)" }
+                : undefined
+            }
           >
             Personal
           </button>
           <button
             onClick={() => setPlanType("business")}
-            className={`px-6 py-2 rounded-md text-sm font-medium transition-all ${
+            className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
               planType === "business"
-                ? "bg-white text-text-primary shadow-sm"
+                ? "text-white shadow-lg"
                 : "text-text-secondary hover:text-text-primary"
             }`}
+            style={
+              planType === "business"
+                ? { background: "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)" }
+                : undefined
+            }
           >
             Business
           </button>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Billing Cycle Toggle (only for personal) */}
+      {/* Billing Cycle Toggle (only for personal) - Glass styled */}
       {planType === "personal" && (
-        <div className="flex justify-center mb-12">
-          <div className="inline-flex rounded-full border border-border p-1 bg-white">
+        <motion.div
+          className="flex justify-center mb-12"
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          <div
+            className="inline-flex rounded-full p-1 backdrop-blur-xl"
+            style={{
+              background: "rgba(255, 255, 255, 0.7)",
+              border: "1px solid rgba(255, 255, 255, 0.5)",
+              boxShadow: "0 4px 16px rgba(0, 0, 0, 0.06)",
+            }}
+          >
             <button
               onClick={() => setBillingCycle("monthly")}
-              className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
+              className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
                 billingCycle === "monthly"
-                  ? "bg-text-primary text-white"
+                  ? "bg-text-primary text-white shadow-md"
                   : "text-text-secondary hover:text-text-primary"
               }`}
             >
@@ -249,19 +304,24 @@ export default function Pricing() {
             </button>
             <button
               onClick={() => setBillingCycle("yearly")}
-              className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
+              className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
                 billingCycle === "yearly"
-                  ? "bg-accent text-white"
+                  ? "text-white shadow-md"
                   : "text-text-secondary hover:text-text-primary"
               }`}
+              style={
+                billingCycle === "yearly"
+                  ? { background: "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)" }
+                  : undefined
+              }
             >
               Yearly (Save 25%)
             </button>
           </div>
-        </div>
+        </motion.div>
       )}
 
-      {/* Pricing Cards */}
+      {/* Pricing Cards - Staggered animation */}
       <div
         className={`grid gap-6 ${
           planType === "personal"
@@ -270,7 +330,16 @@ export default function Pricing() {
         }`}
       >
         {currentPlans.map((plan, index) => (
-          <PricingCard key={plan.name + index} {...plan} />
+          <motion.div
+            key={plan.name + index}
+            custom={index}
+            variants={cardVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+          >
+            <PricingCard {...plan} />
+          </motion.div>
         ))}
       </div>
     </Section>

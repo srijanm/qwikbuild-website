@@ -7,7 +7,7 @@ interface SectionHeadingProps {
 export default function SectionHeading({ title, subtitle, centered = true }: SectionHeadingProps) {
   return (
     <div className={`mb-16 ${centered ? "text-center" : ""}`}>
-      <h2 className="text-4xl lg:text-5xl font-bold text-text-primary tracking-tight">
+      <h2 className="text-4xl lg:text-5xl font-display font-bold text-text-primary tracking-tight">
         {title}
       </h2>
       {subtitle && (

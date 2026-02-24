@@ -8,17 +8,15 @@ export default function FAQ() {
   return (
     <Section id="faq">
       <div className="max-w-3xl mx-auto">
-        {/* Animated Section Heading */}
         <AnimatedHeading className="text-center mb-12 md:mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-text-primary tracking-tight font-display">
+          <h2 className="text-[24px] md:text-[32px] lg:text-[40px] font-semibold text-warm-black tracking-[-0.02em] leading-[1.2] font-display">
             <GradientText>Frequently asked</GradientText> questions
           </h2>
-          <p className="mt-4 text-lg text-text-secondary max-w-2xl mx-auto">
-            Everything you need to know about Qwikbuild.
+          <p className="mt-4 text-lg text-stone max-w-2xl mx-auto leading-[1.7]">
+            Everything you need to know about AgentQ.
           </p>
         </AnimatedHeading>
 
-        {/* FAQ Container with glass styling - Animated */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

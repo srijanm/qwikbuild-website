@@ -14,7 +14,6 @@ interface TestimonialCardProps {
 export default function TestimonialCard({ quote, name, role, avatar }: TestimonialCardProps) {
   const [imageError, setImageError] = useState(false);
 
-  // Generate initials for fallback
   const initials = name
     .split(" ")
     .map((n) => n[0])
@@ -23,39 +22,38 @@ export default function TestimonialCard({ quote, name, role, avatar }: Testimoni
     .slice(0, 2);
 
   return (
-    <GlassCard className="h-full flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,0,0,0.1)] relative overflow-hidden">
+    <GlassCard className="h-full flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_48px_rgba(28,24,20,0.1)] relative overflow-hidden">
       {/* Decorative quote mark */}
       <span
         className="absolute -top-4 -left-2 text-[120px] font-serif select-none pointer-events-none leading-none"
         style={{
-          background: "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)",
-          WebkitBackgroundClip: "text",
-          backgroundClip: "text",
-          color: "transparent",
-          opacity: 0.1,
+          color: "rgba(0, 119, 69, 0.08)",
         }}
       >
         &ldquo;
       </span>
 
       {/* Quote Text */}
-      <blockquote className="relative text-lg text-text-primary leading-relaxed flex-1 z-10">
+      <blockquote className="relative text-lg text-warm-black leading-relaxed flex-1 z-10">
         &ldquo;{quote}&rdquo;
       </blockquote>
 
       {/* Author Section */}
-      <div className="mt-6 pt-6 border-t border-white/50 flex items-center gap-3 relative z-10">
+      <div
+        className="mt-6 pt-6 flex items-center gap-3 relative z-10"
+        style={{ borderTop: "1px solid rgba(28, 24, 20, 0.08)" }}
+      >
         {/* Avatar with gradient ring */}
         <div
           className="w-12 h-12 rounded-full p-[2px] flex-shrink-0"
           style={{
-            background: "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)",
+            background: "linear-gradient(135deg, #007745, #2BA8A8)",
           }}
         >
           <div
             className="w-full h-full rounded-full overflow-hidden flex items-center justify-center"
             style={{
-              background: avatar && !imageError ? "#f3f4f6" : "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)",
+              background: avatar && !imageError ? "#EAECE8" : "linear-gradient(135deg, #007745, #2BA8A8)",
             }}
           >
             {avatar && !imageError ? (
@@ -75,8 +73,8 @@ export default function TestimonialCard({ quote, name, role, avatar }: Testimoni
           </div>
         </div>
         <div>
-          <p className="font-semibold text-text-primary font-display">{name}</p>
-          <p className="text-sm text-text-secondary">{role}</p>
+          <p className="font-semibold text-warm-black font-display">{name}</p>
+          <p className="text-sm text-stone">{role}</p>
         </div>
       </div>
     </GlassCard>

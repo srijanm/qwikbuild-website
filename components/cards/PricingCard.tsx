@@ -28,20 +28,15 @@ export default function PricingCard({
 }: PricingCardProps) {
   return (
     <div
-      className={`relative flex flex-col h-full rounded-2xl p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 ${
-        highlighted ? "hover:shadow-[0_20px_60px_rgba(74,222,128,0.2)]" : "hover:shadow-[0_20px_50px_rgba(0,0,0,0.1)]"
+      className={`relative flex flex-col h-full rounded-card p-6 transition-all duration-300 hover:-translate-y-1 ${
+        highlighted ? "hover:shadow-[0_16px_48px_rgba(0,119,69,0.12)]" : "hover:shadow-[0_16px_48px_rgba(28,24,20,0.1)]"
       }`}
       style={{
-        background: highlighted ? "rgba(255, 255, 255, 0.85)" : "rgba(255, 255, 255, 0.7)",
-        border: highlighted ? "2px solid transparent" : "1px solid rgba(255, 255, 255, 0.5)",
-        backgroundImage: highlighted
-          ? "linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), linear-gradient(135deg, #4ADE80, #22C55E)"
-          : undefined,
-        backgroundOrigin: "border-box",
-        backgroundClip: highlighted ? "padding-box, border-box" : undefined,
+        background: "#EAECE8",
+        border: highlighted ? "2px solid #007745" : "1px solid rgba(28, 24, 20, 0.08)",
         boxShadow: highlighted
-          ? "0 8px 32px rgba(0, 0, 0, 0.08), 0 0 40px rgba(74, 222, 128, 0.15)"
-          : "0 8px 32px rgba(0, 0, 0, 0.08)",
+          ? "0 8px 32px rgba(28, 24, 20, 0.08), 0 0 0 1px rgba(0, 119, 69, 0.15)"
+          : "0 4px 12px rgba(28, 24, 20, 0.06)",
       }}
     >
       {highlighted && (
@@ -49,7 +44,7 @@ export default function PricingCard({
           <span
             className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold text-white"
             style={{
-              background: "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)",
+              background: "linear-gradient(135deg, #007745, #2BA8A8)",
             }}
           >
             Popular
@@ -58,50 +53,50 @@ export default function PricingCard({
       )}
 
       <div className="mb-6">
-        <h3 className="text-xl font-semibold text-text-primary font-display">{name}</h3>
+        <h3 className="text-xl font-semibold text-warm-black font-display">{name}</h3>
         <div className="mt-4 flex items-baseline gap-2">
           <span
             className={`text-4xl font-bold font-display ${
               highlighted
-                ? "bg-gradient-to-r from-[#4ADE80] to-[#22C55E] bg-clip-text text-transparent"
-                : "text-text-primary"
+                ? "text-forest"
+                : "text-warm-black"
             }`}
           >
             {price}
           </span>
           {priceINR && (
-            <span className="text-lg text-text-secondary">| {priceINR}</span>
+            <span className="text-lg text-stone">| {priceINR}</span>
           )}
         </div>
         {period && (
-          <p className="text-sm text-text-secondary mt-1">{period}</p>
+          <p className="text-sm text-stone mt-1">{period}</p>
         )}
         {description && (
-          <p className="text-sm text-text-secondary mt-3">{description}</p>
+          <p className="text-sm text-stone mt-3">{description}</p>
         )}
       </div>
 
       <div className="flex-1">
-        <p className="text-sm font-medium text-text-secondary mb-4">Includes:</p>
+        <p className="text-sm font-medium text-stone mb-4">Includes:</p>
         <ul className="space-y-3">
           {features.map((feature, index) => (
             <li key={index} className="flex items-start gap-3 text-sm">
               <div
                 className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
                 style={{
-                  background: "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)",
+                  background: "linear-gradient(135deg, #007745, #2BA8A8)",
                 }}
               >
                 <Check className="w-3 h-3 text-white" />
               </div>
-              <span className="text-text-primary">{feature}</span>
+              <span className="text-warm-black">{feature}</span>
             </li>
           ))}
         </ul>
       </div>
 
       {note && (
-        <p className="text-xs text-text-secondary mt-4">{note}</p>
+        <p className="text-xs text-stone mt-4">{note}</p>
       )}
 
       <div className="mt-8">

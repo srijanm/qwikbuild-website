@@ -33,7 +33,7 @@ function AccordionItemComponent({
   return (
     <div
       className="px-6"
-      style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.5)" }}
+      style={{ borderBottom: "1px solid rgba(28, 24, 20, 0.08)" }}
     >
       <button
         onClick={onToggle}
@@ -42,20 +42,20 @@ function AccordionItemComponent({
         <span
           className={`text-lg font-medium font-display transition-all duration-300 pr-8 ${
             isOpen
-              ? "bg-gradient-to-r from-[#4ADE80] to-[#22C55E] bg-clip-text text-transparent"
-              : "text-text-primary group-hover:text-[#4ADE80]"
+              ? "text-forest"
+              : "text-warm-black group-hover:text-forest"
           }`}
         >
           {item.question}
         </span>
         <span
           className={`flex-shrink-0 p-2 rounded-full transition-all duration-300 ${
-            isOpen ? "text-white" : "text-text-secondary"
+            isOpen ? "text-white" : "text-stone"
           }`}
           style={
             isOpen
-              ? { background: "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)" }
-              : { background: "rgba(255, 255, 255, 0.8)", border: "1px solid rgba(255, 255, 255, 0.5)" }
+              ? { background: "linear-gradient(135deg, #007745, #2BA8A8)" }
+              : { background: "#EAECE8", border: "1px solid rgba(28, 24, 20, 0.08)" }
           }
         >
           {isOpen ? (
@@ -74,7 +74,7 @@ function AccordionItemComponent({
         }}
       >
         <div ref={contentRef}>
-          <p className="pb-6 text-text-secondary leading-relaxed">
+          <p className="pb-6 text-stone leading-relaxed">
             {item.answer}
           </p>
         </div>

@@ -1,4 +1,5 @@
 export const SITE_CONFIG = {
-  name: "Qwikbuild",
+  name: "AgentQ",
+  parentCompany: "Qwikbuild",
   tagline: "Build ready to use apps in minutes.",
 };

@@ -9,33 +9,39 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className = "", variant = "primary", size = "md", children, ...props }, ref) => {
-    const baseStyles = "inline-flex items-center justify-center font-medium font-sans transition-all duration-300 rounded-full";
+    const baseStyles =
+      "inline-flex items-center justify-center font-medium font-body transition-all duration-300";
 
     const variants = {
       primary: "text-white hover:scale-[1.02] active:scale-[0.98]",
-      secondary: "bg-white text-text-primary hover:bg-gray-50 shadow-sm",
-      ghost: "text-text-secondary hover:text-text-primary hover:bg-gray-100",
+      secondary:
+        "bg-sage-surface text-warm-black hover:bg-cool-light/40",
+      ghost: "text-stone hover:text-warm-black hover:bg-sage-surface",
     };
 
     const sizes = {
-      sm: "px-5 py-2 text-sm",
-      md: "px-6 py-2.5 text-base",
-      lg: "px-8 py-3 text-lg",
+      sm: "px-5 py-2 text-sm rounded-button",
+      md: "px-6 py-2.5 text-base rounded-button",
+      lg: "px-8 py-3 text-lg rounded-button",
     };
 
     const getVariantStyles = () => {
       if (variant === "primary") {
         return {
-          background: "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)",
-          boxShadow: "0 4px 14px rgba(34, 197, 94, 0.4)",
+          background: "linear-gradient(135deg, #007745, #2BA8A8)",
+          boxShadow: "0 4px 14px rgba(0, 119, 69, 0.3)",
+          borderRadius: "var(--radius-button)",
         };
       }
       if (variant === "secondary") {
         return {
-          border: "1.5px solid #E5E7EB",
+          border: "1px solid rgba(28, 24, 20, 0.08)",
+          borderRadius: "var(--radius-button)",
         };
       }
-      return {};
+      return {
+        borderRadius: "var(--radius-button)",
+      };
     };
 
     return (

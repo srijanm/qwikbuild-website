@@ -17,13 +17,13 @@ export default function FloatingBadge({
   return (
     <motion.div
       className={`
-        inline-flex items-center gap-3 px-4 py-2 rounded-full backdrop-blur-xl
+        inline-flex items-center gap-3 px-4 py-2 rounded-full
         ${className}
       `}
       style={{
-        background: "rgba(255, 255, 255, 0.7)",
-        border: "1px solid rgba(255, 255, 255, 0.5)",
-        boxShadow: "0 4px 24px rgba(0, 0, 0, 0.08)",
+        background: "#EAECE8",
+        border: "1px solid rgba(28, 24, 20, 0.08)",
+        boxShadow: "0 4px 12px rgba(28, 24, 20, 0.08)",
       }}
       animate={{
         y: [0, -5, 0],
@@ -40,7 +40,7 @@ export default function FloatingBadge({
           {avatars.slice(0, 4).map((avatar, index) => (
             <div
               key={index}
-              className={`relative w-7 h-7 rounded-full border-2 border-white overflow-hidden ${
+              className={`relative w-7 h-7 rounded-full border-2 border-sage-wash overflow-hidden ${
                 index > 0 ? "-ml-2" : ""
               }`}
               style={{ zIndex: avatars.length - index }}
@@ -55,7 +55,7 @@ export default function FloatingBadge({
           ))}
         </div>
       )}
-      <span className="text-sm font-medium text-text-primary">{text}</span>
+      <span className="text-sm font-medium text-warm-black">{text}</span>
     </motion.div>
   );
 }

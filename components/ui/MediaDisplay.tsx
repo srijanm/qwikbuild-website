@@ -38,21 +38,19 @@ export default function MediaDisplay({
   const [isPlaying, setIsPlaying] = useState(autoPlay);
   const [hasError, setHasError] = useState(false);
 
-  // Show placeholder if no src or error
   if (!src || hasError) {
     return (
-      <div className={`flex items-center justify-center bg-gray-100 ${className}`}>
+      <div className={`flex items-center justify-center bg-sage-surface ${className}`}>
         <div className="text-center p-4">
-          <div className="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center mx-auto mb-3">
-            <Play className="w-6 h-6 text-gray-400 ml-1" />
+          <div className="w-16 h-16 rounded-full bg-sage-wash flex items-center justify-center mx-auto mb-3">
+            <Play className="w-6 h-6 text-stone ml-1" />
           </div>
-          <p className="text-sm text-gray-500">{placeholder}</p>
+          <p className="text-sm text-stone">{placeholder}</p>
         </div>
       </div>
     );
   }
 
-  // Render video
   if (type === "video") {
     return (
       <div className={`relative ${className}`}>
@@ -69,10 +67,10 @@ export default function MediaDisplay({
         {showPlayButton && !isPlaying && (
           <button
             onClick={() => setIsPlaying(true)}
-            className="absolute inset-0 flex items-center justify-center bg-black/20 hover:bg-black/30 transition-colors"
+            className="absolute inset-0 flex items-center justify-center bg-warm-black/20 hover:bg-warm-black/30 transition-colors"
           >
-            <div className="w-16 h-16 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
-              <Play className="w-6 h-6 text-gray-800 ml-1" />
+            <div className="w-16 h-16 rounded-full bg-sage-wash/90 flex items-center justify-center shadow-lg">
+              <Play className="w-6 h-6 text-warm-black ml-1" />
             </div>
           </button>
         )}
@@ -80,7 +78,6 @@ export default function MediaDisplay({
     );
   }
 
-  // Render image
   if (fill) {
     return (
       <Image

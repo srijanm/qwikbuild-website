@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui";
 
@@ -24,7 +23,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu when clicking a link
   const handleLinkClick = () => {
     setMobileMenuOpen(false);
   };
@@ -33,22 +31,30 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled || mobileMenuOpen
-          ? "bg-white/80 backdrop-blur-xl border-b border-white/50 shadow-sm"
+          ? "bg-sage-wash/90 backdrop-blur-xl shadow-[0_1px_2px_rgba(28,24,20,0.05)]"
           : "bg-transparent"
       }`}
+      style={
+        scrolled || mobileMenuOpen
+          ? { borderBottom: "1px solid rgba(28, 24, 20, 0.05)" }
+          : undefined
+      }
     >
-      <div className="max-w-container mx-auto px-6">
+      <div className="max-w-container mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link href="/" className="relative z-10">
-            <Image
-              src="/images/logos/logo.png"
-              alt="Qwikbuild"
-              width={200}
-              height={40}
-              className="h-8 w-auto"
-              priority
-            />
+          {/* Logo — AgentQ */}
+          <Link
+            href="/"
+            className="relative z-10"
+            style={{
+              fontFamily: '"PP Mori", system-ui, sans-serif',
+              fontWeight: 800,
+              fontSize: "24px",
+              letterSpacing: "-0.063em",
+              color: "#1C1814",
+            }}
+          >
+            Agent<span style={{ color: "#007745" }}>Q</span>
           </Link>
 
           {/* Desktop Nav Links */}
@@ -57,14 +63,14 @@ export default function Navbar() {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-sm font-medium text-text-secondary hover:text-[#22C55E] transition-colors duration-200"
+                className="text-sm font-medium text-stone hover:text-forest transition-colors duration-200"
               >
                 {link.label}
               </a>
             ))}
             <Link
               href="/business"
-              className="text-sm font-medium text-text-secondary hover:text-[#22C55E] transition-colors duration-200"
+              className="text-sm font-medium text-stone hover:text-forest transition-colors duration-200"
             >
               For Business
             </Link>
@@ -78,7 +84,7 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-text-secondary hover:text-text-primary transition-colors"
+            className="md:hidden p-2 rounded-lg text-stone hover:text-warm-black transition-colors"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           >
             {mobileMenuOpen ? (
@@ -96,13 +102,16 @@ export default function Navbar() {
           mobileMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="px-6 pb-6 pt-2 space-y-1 bg-white/80 backdrop-blur-xl border-t border-white/30">
+        <div
+          className="px-6 pb-6 pt-2 space-y-1 bg-sage-wash/95 backdrop-blur-xl"
+          style={{ borderTop: "1px solid rgba(28, 24, 20, 0.05)" }}
+        >
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={handleLinkClick}
-              className="block py-3 font-medium text-text-secondary hover:text-[#22C55E] transition-colors duration-200"
+              className="block py-3 font-medium text-stone hover:text-forest transition-colors duration-200"
             >
               {link.label}
             </a>
@@ -110,7 +119,7 @@ export default function Navbar() {
           <Link
             href="/business"
             onClick={handleLinkClick}
-            className="block py-3 font-medium text-text-secondary hover:text-[#22C55E] transition-colors duration-200"
+            className="block py-3 font-medium text-stone hover:text-forest transition-colors duration-200"
           >
             For Business
           </Link>

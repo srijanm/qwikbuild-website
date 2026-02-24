@@ -1,13 +1,103 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap');
+/* Font faces - PP Mori */
+@font-face {
+  font-family: 'PP Mori';
+  src: url('/fonts/PPMori-Semibold.woff2') format('woff2'),
+       url('/fonts/PPMori-Semibold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PP Mori';
+  src: url('/fonts/PPMori-Extrabold.woff2') format('woff2'),
+       url('/fonts/PPMori-Extrabold.woff') format('woff');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Font faces - PP Neue Montreal */
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('/fonts/PPNeueMontreal-Regular.woff2') format('woff2'),
+       url('/fonts/PPNeueMontreal-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('/fonts/PPNeueMontreal-Medium.woff2') format('woff2'),
+       url('/fonts/PPNeueMontreal-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('/fonts/PPNeueMontreal-Bold.woff2') format('woff2'),
+       url('/fonts/PPNeueMontreal-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 
 :root {
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.5);
-  --accent-glow: rgba(74, 222, 128, 0.3);
+  /* Primary */
+  --color-forest: #007745;
+
+  /* Backgrounds */
+  --bg-page: #F4F6F3;
+  --bg-card: #EAECE8;
+  --bg-input: #FFFFFF;
+
+  /* Text */
+  --text-primary: #1C1814;
+  --text-secondary: #9A9084;
+  --text-tertiary: #BCC0BA;
+
+  /* Accent */
+  --accent: #007745;
+  --accent-hover: #005C36;
+
+  /* Borders */
+  --border: rgba(28, 24, 20, 0.08);
+  --divider: rgba(28, 24, 20, 0.05);
+
+  /* Gradient */
+  --gradient-primary: linear-gradient(135deg, #007745, #2BA8A8);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(28, 24, 20, 0.05);
+  --shadow-md: 0 4px 12px rgba(28, 24, 20, 0.08);
+  --shadow-lg: 0 8px 24px rgba(28, 24, 20, 0.12);
+  --shadow-xl: 0 16px 48px rgba(28, 24, 20, 0.16);
+
+  /* Spacing */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 80px;
+  --space-5xl: 96px;
+  --space-6xl: 128px;
+
+  /* Radii */
+  --radius-button: 10px;
+  --radius-input: 10px;
+  --radius-card: 16px;
+  --radius-container: 20px;
+  --radius-pill: 100px;
 }
 
 html {
@@ -15,16 +105,16 @@ html {
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  color: #0F172A;
-  background: #FFFFFF;
+  font-family: 'PP Neue Montreal', system-ui, -apple-system, sans-serif;
+  color: #1C1814;
+  background: #F4F6F3;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Text gradient utility */
+/* Text gradient utility — Forest → Teal */
 .text-gradient {
-  background: linear-gradient(135deg, #4ADE80 0%, #22C55E 100%);
+  background: linear-gradient(135deg, #007745, #2BA8A8);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -32,19 +122,19 @@ body {
 
 /* Selection color */
 ::selection {
-  background: rgba(74, 222, 128, 0.3);
-  color: #0F172A;
+  background: rgba(0, 119, 69, 0.2);
+  color: #1C1814;
 }
 
 /* Focus states for accessibility */
 *:focus-visible {
-  outline: 2px solid #4ADE80;
+  outline: 2px solid #007745;
   outline-offset: 2px;
 }
 
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid #4ADE80;
+  outline: 2px solid #007745;
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -61,19 +151,6 @@ a:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-/* Mobile performance: reduce backdrop-blur on low-end devices */
-@media (max-width: 768px) {
-  .backdrop-blur-xl {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-
-  .backdrop-blur-sm {
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
   }
 }
 

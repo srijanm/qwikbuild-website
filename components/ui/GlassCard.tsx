@@ -11,16 +11,16 @@ const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(
       <div
         ref={ref}
         className={`
-          rounded-2xl p-6 backdrop-blur-xl
-          ${hover ? "transition-shadow duration-300 hover:shadow-[0_16px_48px_rgba(0,0,0,0.12)]" : ""}
+          rounded-card p-6
+          ${hover ? "transition-shadow duration-300 hover:shadow-[0_16px_48px_rgba(28,24,20,0.12)]" : ""}
           ${className}
         `}
         style={{
-          background: "rgba(255, 255, 255, 0.7)",
-          border: "1px solid rgba(255, 255, 255, 0.5)",
+          background: "#EAECE8",
+          border: "1px solid rgba(28, 24, 20, 0.08)",
           boxShadow: glow
-            ? "0 8px 32px rgba(0, 0, 0, 0.08), 0 0 40px rgba(74, 222, 128, 0.15)"
-            : "0 8px 32px rgba(0, 0, 0, 0.08)",
+            ? "0 8px 32px rgba(28, 24, 20, 0.08), 0 0 40px rgba(0, 119, 69, 0.1)"
+            : "0 8px 32px rgba(28, 24, 20, 0.08)",
         }}
         {...props}
       >

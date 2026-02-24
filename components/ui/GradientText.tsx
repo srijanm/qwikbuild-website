@@ -11,12 +11,11 @@ export default function GradientText({
 }: GradientTextProps) {
   return (
     <Component
-      className={`inline-block bg-clip-text text-transparent transition-all duration-300 hover:brightness-110 ${className}`}
+      className={`inline-block bg-clip-text text-transparent ${className}`}
       style={{
-        background: "linear-gradient(135deg, #22C55E 0%, #4ADE80 50%, #10B981 100%)",
+        background: "linear-gradient(135deg, #007745, #2BA8A8)",
         WebkitBackgroundClip: "text",
         backgroundClip: "text",
-        filter: "drop-shadow(0 2px 10px rgba(74, 222, 128, 0.3))",
       }}
     >
       {children}

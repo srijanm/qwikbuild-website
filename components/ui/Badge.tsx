@@ -10,7 +10,7 @@ export default function Badge({ children, variant = "default", className = "" }:
       <span
         className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-white ${className}`}
         style={{
-          background: "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)",
+          background: "linear-gradient(135deg, #007745, #2BA8A8)",
         }}
       >
         {children}
@@ -19,12 +19,15 @@ export default function Badge({ children, variant = "default", className = "" }:
   }
 
   const variants = {
-    default: "bg-surface text-text-secondary border border-border",
-    accent: "bg-gradient-to-r from-[#4ADE80]/15 to-[#22C55E]/15 text-[#16A34A] border border-[#4ADE80]/30",
+    default: "bg-sage-surface text-stone",
+    accent: "bg-forest/10 text-forest",
   };
 
   return (
-    <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${variants[variant]} ${className}`}>
+    <span
+      className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${variants[variant]} ${className}`}
+      style={{ border: "1px solid rgba(28, 24, 20, 0.08)" }}
+    >
       {children}
     </span>
   );

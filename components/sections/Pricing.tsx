@@ -216,17 +216,16 @@ export default function Pricing() {
 
   return (
     <Section id="pricing">
-      {/* Animated Section Heading */}
       <AnimatedHeading className="text-center mb-12 md:mb-16">
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-text-primary tracking-tight font-display">
+        <h2 className="text-[24px] md:text-[32px] lg:text-[40px] font-semibold text-warm-black tracking-[-0.02em] leading-[1.2] font-display">
           <GradientText>Flat pricing</GradientText> for all your needs
         </h2>
-        <p className="mt-4 text-lg text-text-secondary max-w-2xl mx-auto">
+        <p className="mt-4 text-lg text-stone max-w-2xl mx-auto leading-[1.7]">
           From side projects to business applications, we&apos;ve got you covered.
         </p>
       </AnimatedHeading>
 
-      {/* Plan Type Toggle - Glass styled */}
+      {/* Plan Type Toggle */}
       <motion.div
         className="flex justify-center mb-6"
         initial={{ opacity: 0, y: 10 }}
@@ -235,23 +234,23 @@ export default function Pricing() {
         transition={{ duration: 0.5, delay: 0.1 }}
       >
         <div
-          className="inline-flex rounded-full p-1.5 backdrop-blur-xl"
+          className="inline-flex rounded-pill p-1.5"
           style={{
-            background: "rgba(255, 255, 255, 0.7)",
-            border: "1px solid rgba(255, 255, 255, 0.5)",
-            boxShadow: "0 4px 16px rgba(0, 0, 0, 0.06)",
+            background: "#EAECE8",
+            border: "1px solid rgba(28, 24, 20, 0.08)",
+            boxShadow: "0 1px 2px rgba(28, 24, 20, 0.05)",
           }}
         >
           <button
             onClick={() => setPlanType("personal")}
-            className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+            className={`px-6 py-2.5 rounded-pill text-sm font-medium transition-all duration-300 ${
               planType === "personal"
                 ? "text-white shadow-lg"
-                : "text-text-secondary hover:text-text-primary"
+                : "text-stone hover:text-warm-black"
             }`}
             style={
               planType === "personal"
-                ? { background: "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)" }
+                ? { background: "linear-gradient(135deg, #007745, #2BA8A8)" }
                 : undefined
             }
           >
@@ -259,14 +258,14 @@ export default function Pricing() {
           </button>
           <button
             onClick={() => setPlanType("business")}
-            className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+            className={`px-6 py-2.5 rounded-pill text-sm font-medium transition-all duration-300 ${
               planType === "business"
                 ? "text-white shadow-lg"
-                : "text-text-secondary hover:text-text-primary"
+                : "text-stone hover:text-warm-black"
             }`}
             style={
               planType === "business"
-                ? { background: "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)" }
+                ? { background: "linear-gradient(135deg, #007745, #2BA8A8)" }
                 : undefined
             }
           >
@@ -275,7 +274,7 @@ export default function Pricing() {
         </div>
       </motion.div>
 
-      {/* Billing Cycle Toggle (only for personal) - Glass styled */}
+      {/* Billing Cycle Toggle (personal only) */}
       {planType === "personal" && (
         <motion.div
           className="flex justify-center mb-12"
@@ -285,33 +284,33 @@ export default function Pricing() {
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           <div
-            className="inline-flex rounded-full p-1 backdrop-blur-xl"
+            className="inline-flex rounded-pill p-1"
             style={{
-              background: "rgba(255, 255, 255, 0.7)",
-              border: "1px solid rgba(255, 255, 255, 0.5)",
-              boxShadow: "0 4px 16px rgba(0, 0, 0, 0.06)",
+              background: "#EAECE8",
+              border: "1px solid rgba(28, 24, 20, 0.08)",
+              boxShadow: "0 1px 2px rgba(28, 24, 20, 0.05)",
             }}
           >
             <button
               onClick={() => setBillingCycle("monthly")}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+              className={`px-5 py-2 rounded-pill text-sm font-medium transition-all duration-300 ${
                 billingCycle === "monthly"
-                  ? "bg-text-primary text-white shadow-md"
-                  : "text-text-secondary hover:text-text-primary"
+                  ? "bg-warm-black text-off-white shadow-md"
+                  : "text-stone hover:text-warm-black"
               }`}
             >
               Monthly
             </button>
             <button
               onClick={() => setBillingCycle("yearly")}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+              className={`px-5 py-2 rounded-pill text-sm font-medium transition-all duration-300 ${
                 billingCycle === "yearly"
                   ? "text-white shadow-md"
-                  : "text-text-secondary hover:text-text-primary"
+                  : "text-stone hover:text-warm-black"
               }`}
               style={
                 billingCycle === "yearly"
-                  ? { background: "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)" }
+                  ? { background: "linear-gradient(135deg, #007745, #2BA8A8)" }
                   : undefined
               }
             >
@@ -321,7 +320,7 @@ export default function Pricing() {
         </motion.div>
       )}
 
-      {/* Pricing Cards - Staggered animation */}
+      {/* Pricing Cards */}
       <div
         className={`grid gap-6 ${
           planType === "personal"

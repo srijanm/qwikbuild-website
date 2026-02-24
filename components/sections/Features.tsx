@@ -15,11 +15,9 @@ export default function Features() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Get current feature's media items
   const activeFeatureData = FEATURES_LIST.find(f => f.id === activeFeature);
   const mediaItems = activeFeatureData?.mediaItems || [];
 
-  // Auto-rotate slideshow
   useEffect(() => {
     if (!activeFeature || mediaItems.length <= 1) return;
 
@@ -30,12 +28,10 @@ export default function Features() {
     return () => clearInterval(interval);
   }, [activeFeature, mediaItems.length]);
 
-  // Reset slide index when feature changes
   useEffect(() => {
     setCurrentSlideIndex(0);
   }, [activeFeature]);
 
-  // Intersection Observer to detect when video is in view
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -45,10 +41,8 @@ export default function Features() {
         entries.forEach((entry) => {
           setIsInView(entry.isIntersecting);
           if (entry.isIntersecting && videoRef.current) {
-            // Try to unmute and play with sound when in view
             videoRef.current.muted = false;
             videoRef.current.play().catch(() => {
-              // Browser blocked autoplay with sound, keep it muted
               if (videoRef.current) {
                 videoRef.current.muted = true;
                 setIsMuted(true);
@@ -56,20 +50,18 @@ export default function Features() {
             });
             setIsMuted(false);
           } else if (!entry.isIntersecting && videoRef.current) {
-            // Mute when out of view
             videoRef.current.muted = true;
             setIsMuted(true);
           }
         });
       },
-      { threshold: 0.5 } // Trigger when 50% of the element is visible
+      { threshold: 0.5 }
     );
 
     observer.observe(container);
     return () => observer.disconnect();
   }, [activeFeature]);
 
-  // Handle manual mute toggle
   const toggleMute = () => {
     if (videoRef.current) {
       videoRef.current.muted = !videoRef.current.muted;
@@ -84,20 +76,19 @@ export default function Features() {
 
   return (
     <Section id="features">
-      {/* Animated Section Heading */}
       <AnimatedHeading className="mb-12 md:mb-16 text-center">
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-text-primary tracking-tight font-display">
+        <h2 className="text-[24px] md:text-[32px] lg:text-[40px] font-semibold text-warm-black tracking-[-0.02em] leading-[1.2] font-display">
           Focus on your <GradientText>idea</GradientText>, not coding,{" "}
           <br className="hidden lg:block" />
           deploying or security.
         </h2>
-        <p className="mt-4 text-lg text-text-secondary max-w-2xl mx-auto">
+        <p className="mt-4 text-lg text-stone max-w-2xl mx-auto leading-[1.7]">
           {FEATURES_CONTENT.subtitle}
         </p>
       </AnimatedHeading>
 
       <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        {/* Left: Feature Tiles - Staggered animation */}
+        {/* Left: Feature Tiles */}
         <StaggerContainer className="space-y-4 lg:col-span-5">
           {FEATURES_LIST.map((feature) => {
             const isActive = activeFeature === feature.id;
@@ -108,42 +99,40 @@ export default function Features() {
                 <div
                   onClick={() => handleFeatureClick(feature)}
                   className={`
-                    w-full text-left p-6 rounded-2xl backdrop-blur-xl
+                    w-full text-left p-6 rounded-card
                     transition-all duration-300 ease-out
                     ${isClickable ? "cursor-pointer hover:scale-[1.02]" : "cursor-default"}
                     ${isActive ? "shadow-lg" : isClickable ? "hover:shadow-md" : ""}
                   `}
                   style={isActive ? {
-                    border: "2px solid transparent",
-                    backgroundImage: "linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), linear-gradient(135deg, #4ADE80, #22C55E)",
-                    backgroundOrigin: "border-box",
-                    backgroundClip: "padding-box, border-box",
-                    boxShadow: "0 8px 32px rgba(0, 0, 0, 0.08), 0 0 40px rgba(74, 222, 128, 0.15)",
+                    border: "2px solid #007745",
+                    background: "#EAECE8",
+                    boxShadow: "0 8px 32px rgba(28, 24, 20, 0.08), 0 0 0 1px rgba(0, 119, 69, 0.2)",
                     opacity: isClickable ? 1 : 0.7,
                   } : {
-                    backgroundColor: "rgba(255, 255, 255, 0.7)",
-                    border: "1px solid rgba(255, 255, 255, 0.5)",
-                    boxShadow: "0 8px 32px rgba(0, 0, 0, 0.08)",
+                    background: "#EAECE8",
+                    border: "1px solid rgba(28, 24, 20, 0.08)",
+                    boxShadow: "0 4px 12px rgba(28, 24, 20, 0.06)",
                     opacity: isClickable ? 1 : 0.7,
                   }}
                 >
                   <div className="flex items-start gap-4">
                     <div
-                      className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300"
+                      className="w-11 h-11 rounded-button flex items-center justify-center flex-shrink-0 transition-all duration-300"
                       style={{
                         background: isActive
-                          ? "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)"
-                          : "linear-gradient(135deg, rgba(74, 222, 128, 0.15) 0%, rgba(34, 197, 94, 0.15) 100%)",
+                          ? "linear-gradient(135deg, #007745, #2BA8A8)"
+                          : "rgba(0, 119, 69, 0.1)",
                         boxShadow: isActive
-                          ? "0 4px 12px rgba(34, 197, 94, 0.3)"
+                          ? "0 4px 12px rgba(0, 119, 69, 0.25)"
                           : "none",
                       }}
                     >
                       <span className="text-xl">{feature.icon}</span>
                     </div>
                     <div>
-                      <h3 className="font-semibold text-text-primary font-display">{feature.title}</h3>
-                      <p className="mt-1 text-sm text-text-secondary leading-relaxed">
+                      <h3 className="font-semibold text-warm-black font-display">{feature.title}</h3>
+                      <p className="mt-1 text-sm text-stone leading-relaxed">
                         {feature.description}
                       </p>
                     </div>
@@ -154,7 +143,7 @@ export default function Features() {
           })}
         </StaggerContainer>
 
-        {/* Right: Video/Image Display - Fade in */}
+        {/* Right: Video/Image Display */}
         <motion.div
           className="lg:col-span-7"
           initial={{ opacity: 0, y: 20 }}
@@ -165,7 +154,6 @@ export default function Features() {
           <GlassCard glow={activeFeature !== null} hover={false} className="relative aspect-[5/4] overflow-hidden p-0">
             <div ref={containerRef} className="absolute inset-0">
             {activeFeature === null || mediaItems.length === 0 ? (
-              // Default video/placeholder
               FEATURES_CONTENT.defaultMedia.type === "video" ? (
                 <>
                   <video
@@ -178,37 +166,35 @@ export default function Features() {
                     poster={FEATURES_CONTENT.defaultMedia.poster}
                     className="w-full h-full object-contain"
                   />
-                  {/* Mute/Unmute button */}
                   <button
                     onClick={toggleMute}
-                    className="absolute bottom-4 right-4 z-10 p-2 rounded-full bg-black/50 hover:bg-black/70 transition-colors"
+                    className="absolute bottom-4 right-4 z-10 p-2 rounded-full bg-warm-black/50 hover:bg-warm-black/70 transition-colors"
                     aria-label={isMuted ? "Unmute video" : "Mute video"}
                   >
                     {isMuted ? (
-                      <VolumeX className="w-5 h-5 text-white" />
+                      <VolumeX className="w-5 h-5 text-off-white" />
                     ) : (
-                      <Volume2 className="w-5 h-5 text-white" />
+                      <Volume2 className="w-5 h-5 text-off-white" />
                     )}
                   </button>
                 </>
               ) : (
-                <div className="absolute inset-0 flex items-center justify-center bg-surface/50">
+                <div className="absolute inset-0 flex items-center justify-center bg-sage-surface/50">
                   <div className="text-center">
                     <div
                       className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
                       style={{
-                        background: "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)",
-                        boxShadow: "0 8px 24px rgba(34, 197, 94, 0.4)",
+                        background: "linear-gradient(135deg, #007745, #2BA8A8)",
+                        boxShadow: "0 8px 24px rgba(0, 119, 69, 0.3)",
                       }}
                     >
                       <Play className="w-7 h-7 text-white ml-1" />
                     </div>
-                    <p className="text-sm text-text-secondary">Select a feature to preview</p>
+                    <p className="text-sm text-stone">Select a feature to preview</p>
                   </div>
                 </div>
               )
             ) : (
-              // Slideshow of media items
               <>
                 {mediaItems.map((item, index) => (
                   <div
@@ -237,7 +223,6 @@ export default function Features() {
                   </div>
                 ))}
 
-                {/* Slide indicators */}
                 {mediaItems.length > 1 && (
                   <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
                     {mediaItems.map((_, index) => (
@@ -245,11 +230,11 @@ export default function Features() {
                         key={index}
                         onClick={() => setCurrentSlideIndex(index)}
                         className={`h-2 rounded-full transition-all duration-300 ${
-                          index === currentSlideIndex ? "w-6" : "w-2 bg-white/50 hover:bg-white/70"
+                          index === currentSlideIndex ? "w-6" : "w-2 bg-off-white/50 hover:bg-off-white/70"
                         }`}
                         style={
                           index === currentSlideIndex
-                            ? { background: "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)" }
+                            ? { background: "linear-gradient(135deg, #007745, #2BA8A8)" }
                             : undefined
                         }
                         aria-label={`Go to slide ${index + 1}`}

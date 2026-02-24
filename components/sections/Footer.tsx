@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { Twitter, Linkedin, Instagram } from "lucide-react";
 
 const footerLinks = {
@@ -33,25 +32,40 @@ const socialLinks = [
 export default function Footer() {
   return (
     <footer
-      className="bg-white/60 backdrop-blur-sm"
+      className="bg-sage-surface/60"
       style={{
-        borderTop: "1px solid rgba(255, 255, 255, 0.5)",
+        borderTop: "1px solid rgba(28, 24, 20, 0.05)",
       }}
     >
-      <div className="max-w-container mx-auto px-6 py-16">
+      <div className="max-w-container mx-auto px-6 lg:px-12 py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-16">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-1">
-            <Link href="/">
-              <Image
-                src="/images/logos/logo.png"
-                alt="Qwikbuild"
-                width={200}
-                height={40}
-                className="h-8 w-auto"
-              />
+            {/* AgentQ Logo */}
+            <Link
+              href="/"
+              style={{
+                fontFamily: '"PP Mori", system-ui, sans-serif',
+                fontWeight: 800,
+                fontSize: "24px",
+                letterSpacing: "-0.063em",
+                color: "#1C1814",
+              }}
+            >
+              Agent<span style={{ color: "#007745" }}>Q</span>
             </Link>
-            <p className="mt-4 text-sm text-text-secondary leading-relaxed">
+            <p className="mt-1 text-xs text-cool-light">
+              by <span
+                style={{
+                  fontFamily: '"PP Mori", system-ui, sans-serif',
+                  fontWeight: 800,
+                  letterSpacing: "-0.063em",
+                }}
+              >
+                <span style={{ color: "#007745" }}>Q</span>wikbuild
+              </span>
+            </p>
+            <p className="mt-4 text-sm text-stone leading-relaxed">
               Build production-ready apps in minutes. No coding required.
             </p>
             {/* Social Links */}
@@ -64,21 +78,20 @@ export default function Footer() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl text-text-secondary transition-all duration-300 hover:text-white hover:scale-105"
+                    className="p-2.5 rounded-button text-stone transition-all duration-300 hover:text-white hover:scale-105"
                     style={{
-                      background: "rgba(255, 255, 255, 0.7)",
-                      border: "1px solid rgba(255, 255, 255, 0.5)",
-                      boxShadow: "0 2px 8px rgba(0, 0, 0, 0.04)",
+                      background: "#EAECE8",
+                      border: "1px solid rgba(28, 24, 20, 0.08)",
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.background = "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)";
+                      e.currentTarget.style.background = "linear-gradient(135deg, #007745, #2BA8A8)";
                       e.currentTarget.style.border = "1px solid transparent";
-                      e.currentTarget.style.boxShadow = "0 4px 16px rgba(74, 222, 128, 0.3)";
+                      e.currentTarget.style.boxShadow = "0 4px 16px rgba(0, 119, 69, 0.25)";
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.background = "rgba(255, 255, 255, 0.7)";
-                      e.currentTarget.style.border = "1px solid rgba(255, 255, 255, 0.5)";
-                      e.currentTarget.style.boxShadow = "0 2px 8px rgba(0, 0, 0, 0.04)";
+                      e.currentTarget.style.background = "#EAECE8";
+                      e.currentTarget.style.border = "1px solid rgba(28, 24, 20, 0.08)";
+                      e.currentTarget.style.boxShadow = "none";
                     }}
                     aria-label={social.label}
                   >
@@ -91,13 +104,13 @@ export default function Footer() {
 
           {/* Product Links */}
           <div>
-            <h4 className="font-display font-semibold text-text-primary mb-4">Product</h4>
+            <h4 className="font-display font-semibold text-warm-black mb-4">Product</h4>
             <ul className="space-y-3">
               {footerLinks.product.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-text-secondary transition-colors duration-300 hover:text-[#22C55E]"
+                    className="text-sm text-stone transition-colors duration-300 hover:text-forest"
                   >
                     {link.label}
                   </Link>
@@ -108,13 +121,13 @@ export default function Footer() {
 
           {/* Company Links */}
           <div>
-            <h4 className="font-display font-semibold text-text-primary mb-4">Company</h4>
+            <h4 className="font-display font-semibold text-warm-black mb-4">Company</h4>
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-text-secondary transition-colors duration-300 hover:text-[#22C55E]"
+                    className="text-sm text-stone transition-colors duration-300 hover:text-forest"
                   >
                     {link.label}
                   </Link>
@@ -125,13 +138,13 @@ export default function Footer() {
 
           {/* Legal Links */}
           <div>
-            <h4 className="font-display font-semibold text-text-primary mb-4">Legal</h4>
+            <h4 className="font-display font-semibold text-warm-black mb-4">Legal</h4>
             <ul className="space-y-3">
               {footerLinks.legal.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-text-secondary transition-colors duration-300 hover:text-[#22C55E]"
+                    className="text-sm text-stone transition-colors duration-300 hover:text-forest"
                   >
                     {link.label}
                   </Link>
@@ -144,10 +157,10 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div
           className="mt-16 pt-8"
-          style={{ borderTop: "1px solid rgba(255, 255, 255, 0.5)" }}
+          style={{ borderTop: "1px solid rgba(28, 24, 20, 0.05)" }}
         >
-          <p className="text-sm text-text-secondary text-center">
-            © {new Date().getFullYear()} Qwikbuild. All rights reserved.
+          <p className="text-sm text-stone text-center">
+            &copy; {new Date().getFullYear()} Qwikbuild. All rights reserved.
           </p>
         </div>
       </div>

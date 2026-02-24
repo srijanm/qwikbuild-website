@@ -14,7 +14,6 @@ const placeholderAvatars = [
   "https://i.pravatar.cc/100?img=4",
 ];
 
-// Animation variants
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0 },
@@ -43,62 +42,63 @@ export default function Hero() {
 
   return (
     <section className="pt-24 pb-12 md:pt-32 md:pb-16 lg:pt-40 lg:pb-24">
-      <div className="max-w-container mx-auto px-6">
+      <div className="max-w-container mx-auto px-6 lg:px-12">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-          {/* Left Column - Staggered fade-in */}
+          {/* Left Column */}
           <motion.div
             className="flex flex-col"
             variants={staggerContainer}
             initial="hidden"
             animate="visible"
           >
-            {/* Zone 1: Headline Area */}
             <div>
               <motion.h1
                 variants={fadeInUp}
                 transition={{ duration: 0.6, ease: "easeOut" }}
-                className="text-4xl md:text-5xl lg:text-6xl font-bold text-text-primary tracking-tight leading-[1.1] font-display"
+                className="text-[36px] md:text-[44px] lg:text-[56px] font-extrabold text-warm-black tracking-[-0.063em] leading-[1.05] font-display"
               >
                 Build <GradientText>ready to use apps</GradientText> in minutes.
               </motion.h1>
               <motion.p
                 variants={fadeInUp}
                 transition={{ duration: 0.6, ease: "easeOut" }}
-                className="mt-6 text-xl text-text-secondary leading-relaxed"
+                className="mt-6 text-lg text-stone leading-[1.7]"
               >
                 {HERO_CONTENT.subtitle}
               </motion.p>
             </div>
 
-            {/* Zone 2: Stats + CTA Area */}
+            {/* Stats + CTA */}
             <motion.div
               variants={fadeInUp}
               transition={{ duration: 0.6, ease: "easeOut" }}
               className="mt-12 lg:mt-16 space-y-8"
             >
               {/* Stats Row */}
-              <div className="flex flex-wrap items-center gap-4 md:gap-6 text-text-secondary">
+              <div className="flex flex-wrap items-center gap-4 md:gap-6 text-stone">
                 <div className="flex items-center gap-1.5">
-                  <GradientText as="span" className="text-2xl font-bold">{HERO_CONTENT.stats.users}</GradientText>
+                  <GradientText as="span" className="text-2xl font-bold font-display">{HERO_CONTENT.stats.users}</GradientText>
                   <span className="text-base">users</span>
                 </div>
-                <div className="w-px h-6 bg-border" />
+                <div className="w-px h-6" style={{ background: "rgba(28, 24, 20, 0.08)" }} />
                 <div className="flex items-center gap-1.5">
-                  <GradientText as="span" className="text-2xl font-bold">{HERO_CONTENT.stats.countries}</GradientText>
+                  <GradientText as="span" className="text-2xl font-bold font-display">{HERO_CONTENT.stats.countries}</GradientText>
                   <span className="text-base">countries</span>
                 </div>
-                <div className="w-px h-6 bg-border" />
+                <div className="w-px h-6" style={{ background: "rgba(28, 24, 20, 0.08)" }} />
                 <div className="flex items-center gap-1.5">
-                  <GradientText as="span" className="text-2xl font-bold">{HERO_CONTENT.stats.apps}</GradientText>
+                  <GradientText as="span" className="text-2xl font-bold font-display">{HERO_CONTENT.stats.apps}</GradientText>
                   <span className="text-base">apps built</span>
                 </div>
               </div>
 
               {/* QR + Button Row */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-                {/* QR Code */}
                 <div className="flex items-center gap-4">
-                  <div className="w-20 h-20 bg-white border border-border rounded-xl flex items-center justify-center shadow-sm overflow-hidden p-2">
+                  <div
+                    className="w-20 h-20 bg-sage-wash rounded-card flex items-center justify-center shadow-sm overflow-hidden p-2"
+                    style={{ border: "1px solid rgba(28, 24, 20, 0.08)" }}
+                  >
                     <Image
                       src={HERO_CONTENT.qrCode.image}
                       alt="Scan to build on WhatsApp"
@@ -107,25 +107,24 @@ export default function Hero() {
                       className="w-full h-full object-contain"
                     />
                   </div>
-                  <div className="text-sm text-text-secondary">
-                    <p className="font-medium text-text-primary">{HERO_CONTENT.qrCode.title}</p>
+                  <div className="text-sm text-stone">
+                    <p className="font-medium text-warm-black">{HERO_CONTENT.qrCode.title}</p>
                     <p>{HERO_CONTENT.qrCode.subtitle}</p>
                   </div>
                 </div>
-                <div className="hidden sm:block w-px h-12 bg-border" />
+                <div className="hidden sm:block w-px h-12" style={{ background: "rgba(28, 24, 20, 0.08)" }} />
                 <Button size="lg">{HERO_CONTENT.cta.primary}</Button>
               </div>
             </motion.div>
           </motion.div>
 
-          {/* Right Column - Fade-in-up */}
+          {/* Right Column */}
           <motion.div
             className="relative"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.3 }}
           >
-            {/* Floating Badge */}
             <div className="mb-6">
               <FloatingBadge
                 text={`Trusted by ${HERO_CONTENT.stats.users} Users`}
@@ -133,7 +132,7 @@ export default function Hero() {
               />
             </div>
 
-            {/* Project Media - Glass Card */}
+            {/* Project Media Card */}
             <GlassCard hover={false} className="relative aspect-[4/3] overflow-hidden mb-8 p-0">
               {HERO_CATEGORIES.map((cat, index) => (
                 <div
@@ -142,7 +141,6 @@ export default function Hero() {
                     index === activeIndex ? "opacity-100" : "opacity-0 pointer-events-none"
                   }`}
                 >
-                  {/* Image */}
                   {cat.media && cat.mediaType === "image" && (
                     <Image
                       src={cat.media}
@@ -152,7 +150,6 @@ export default function Hero() {
                     />
                   )}
 
-                  {/* Video */}
                   {cat.media && cat.mediaType === "video" && (
                     <video
                       src={cat.media}
@@ -164,19 +161,18 @@ export default function Hero() {
                     />
                   )}
 
-                  {/* Placeholder fallback */}
                   {!cat.media && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-surface/50">
+                    <div className="absolute inset-0 flex items-center justify-center bg-sage-surface/50">
                       <div className="text-center">
                         <div
                           className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3"
                           style={{
-                            background: "linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(22, 163, 74, 0.15) 100%)",
+                            background: "rgba(0, 119, 69, 0.1)",
                           }}
                         >
-                          <Play className="w-6 h-6 text-[#16A34A] ml-0.5" />
+                          <Play className="w-6 h-6 text-forest ml-0.5" />
                         </div>
-                        <p className="text-sm text-text-secondary">{cat.name}</p>
+                        <p className="text-sm text-stone">{cat.name}</p>
                       </div>
                     </div>
                   )}
@@ -184,9 +180,8 @@ export default function Hero() {
               ))}
             </GlassCard>
 
-            {/* Category Selector - Horizontal with fade animation */}
+            {/* Category Selector */}
             <div>
-              {/* Category text with fade animation */}
               <div className="relative h-14 sm:h-8 mb-4">
                 {HERO_CATEGORIES.map((cat, index) => (
                   <button
@@ -212,11 +207,11 @@ export default function Hero() {
                     key={index}
                     onClick={() => setActiveIndex(index)}
                     className={`h-2 rounded-full transition-all duration-300 ${
-                      index === activeIndex ? "w-6" : "w-2 bg-border hover:bg-text-secondary/50"
+                      index === activeIndex ? "w-6" : "w-2 bg-cool-light hover:bg-stone"
                     }`}
                     style={
                       index === activeIndex
-                        ? { background: "linear-gradient(135deg, #22C55E 0%, #16A34A 100%)" }
+                        ? { background: "linear-gradient(135deg, #007745, #2BA8A8)" }
                         : undefined
                     }
                     aria-label={`View ${HERO_CATEGORIES[index].name}`}
